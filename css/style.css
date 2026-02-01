@@ -1,0 +1,220 @@
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: linear-gradient(135deg, #ff7aa2, #ffd1dc);
+}
+
+.content{
+  position:relative;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 24px;
+  gap: 10px;
+  z-index: 2;
+}
+
+h1{ margin:0; font-size: 40px; }
+p{ margin:0; font-size: 22px; }
+
+.buttonsRow{
+  margin-top: 10px;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  position:relative;
+}
+
+button{
+  border:0;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor:pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#yesBtn{ background:#2ecc71; color:#fff; }
+#noBtn{ background:#ff4d6d; color:#fff; }
+
+.hint{ margin-top: 10px; font-size: 14px; opacity:.85; }
+
+/* Countdown view (START: hidden) */
+#countdownWrap{
+  display:none;
+  width: 100%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+#countdownTitle{
+  font-size: 16px;
+  font-weight: 800;
+  opacity: .9;
+}
+
+#countdown{
+  font-weight: 900;
+  font-size: clamp(44px, 7vw, 84px);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+/* Polaroid */
+.polaroid{
+  width: min(360px, 78vw);
+  height: min(460px, 62vh);
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.18);
+  padding: 14px 14px 54px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo{
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,.06);
+  background: #ffffff;
+  overflow:hidden;
+  position:relative;
+}
+
+/* JPEG */
+#polaroidImg{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  filter: brightness(2.2) saturate(0.85) contrast(0.9); /* start washed out */
+  transition: filter 15s linear;
+}
+
+/* White overlay that fades out like a developing polaroid */
+.developOverlay{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  opacity:1;
+  transition: opacity 15s linear;
+  pointer-events:none;
+}
+
+/* Triggered after "Ja" */
+.reveal #polaroidImg{
+  filter: brightness(1) saturate(1) contrast(1);
+}
+.reveal .developOverlay{
+  opacity:0;
+}
+
+/* Bouquet overlay (shown on valentines) */
+#bouquet{
+  position:absolute;
+  right: 14px;
+  bottom: 14px;
+  font-size: 38px;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.25));
+  display:none;
+  pointer-events:none;
+}
+
+/* Test button (unten) */
+#testBtn{
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 999px;
+  background: rgba(255,255,255,.85);
+  color: rgba(0,0,0,.8);
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  display:none; /* erst nach Ja sichtbar */
+  z-index: 99999;
+}
+
+/* Confetti (von ganz oben) */
+.confetti{
+  position: fixed;
+  top: -30px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  z-index: 9999;
+  transform: rotate(var(--r));
+  background: hsl(var(--h) 90% 60%);
+  animation: confettiFall linear forwards;
+  pointer-events:none;
+}
+
+@keyframes confettiFall{
+  to{
+    transform: translateY(calc(110vh + 30px)) rotate(calc(var(--r) + 260deg));
+  }
+}
+
+/* Mobile Gate Overlay */
+.mobileGate{
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+.mobileGate[hidden]{
+  display: none;
+}
+
+.mobileGateText{
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+  padding: 24px;
+  line-height: 1.4;
+}
+
+.emojiBtn{
+  background: transparent;
+  border: none;
+  font-size: 60px;
+  cursor: pointer;
+  padding: 20px;
+  margin-top: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: none;
+  transition: transform 0.2s;
+}
+
+.emojiBtn:active{
+  transform: scale(0.9);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .confetti{ animation:none !important; display:none; }
+  #polaroidImg{ transition:none !important; filter:none !important; }
+  .developOverlay{ transition:none !important; opacity:0 !important; }
+}

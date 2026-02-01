@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine?</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="content" id="app">
+    <h1 id="greeting">Hoi Nomsii</h1>
+    <p id="question">Will you be my valentine?</p>
+
+    <div class="buttonsRow" id="buttonsRow">
+      <button id="yesBtn" type="button">Ja</button>
+      <button id="noBtn" type="button">nein</button>
+    </div>
+
+    <div class="hint" id="hint">s nei isch bizeli schüch ;)</div>
+
+    <!-- Hidden until "Ja" -->
+    <div id="countdownWrap" aria-live="polite">
+      <div id="countdownTitle">Countdown bis Valentinstag</div>
+      <div id="countdown">0d 00:00:00</div>
+
+      <div class="polaroid" aria-label="Polaroid">
+        <div class="photo" id="photoFrame">
+          <img id="polaroidImg" src="assets/img/polaroid.jpg" alt="Polaroid" />
+          <div class="developOverlay" id="developOverlay"></div>
+        </div>
+        <div id="bouquet">💐</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Gate -->
+  <div id="mobileGate" class="mobileGate" hidden>
+    <div class="mobileGateText">
+      Was habe ich dir gesagt
+      <button id="emojiBtn" type="button" class="emojiBtn" aria-label="Trotzdem öffnen">😡</button>
+    </div>
+  </div>
+</body>
+</html>
